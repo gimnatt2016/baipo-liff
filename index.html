@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BAIPO COFFEE</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+
+<h2>สมัครสมาชิก + รับแต้ม</h2>
+
+<input id="name" placeholder="ชื่อ"><br><br>
+<input id="phone" placeholder="เบอร์โทร"><br><br>
+
+<button onclick="submitData()">รับแต้ม</button>
+
+<script>
+async function main() {
+  await liff.init({ liffId: "2009908668-EwQGPy1Y" });
+
+  if (!liff.isLoggedIn()) {
+    liff.login();
+  }
+}
+
+main();
+
+async function submitData() {
+  const profile = await liff.getProfile();
+
+  const data = {
+    userId: profile.userId,
+    name: document.getElementById("name").value,
+    phone: document.getElementById("phone").value
+  };
+
+  await fetch("https://script.google.com/macros/s/AKfycbwDyKBHz6_Pmae-sYv--WriluIJDDkoBntZgfiqvUCns3ho09lzKs6kVorWkR-NoJmh/exec", {
+    method: "POST",
+    body: JSON.stringify(data)
+  });
+
+  alert("รับแต้มเรียบร้อย!");
+}
+</script>
+
+</body>
+</html>
